@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio aplikasi Indra</title>
+<meta name="claude:search" content="Halaman portofolio yang memperkenalkan empat aplikasi web bisnis: kasir (POS), manajemen stok gudang, absensi karyawan dengan QR, GPS dan selfie, serta booking online. Tiap aplikasi punya deskripsi, fitur utama, tangkapan layar, video tutorial, link aplikasi live dan cara mencoba akun demo. Tampilan kaca transparan (glassmorphism) dengan logo tiap aplikasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f8,#0b1020);--ink:light-dark(#101828,#eef2fb);--mute:light-dark(#475467,#a9b3c7);
+--glass:light-dark(rgba(255,255,255,.62),rgba(22,30,52,.62));--line:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.10));
+--shadow:light-dark(0 10px 30px rgba(16,24,40,.08),0 10px 30px rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+background-image:radial-gradient(40vw 40vw at 8% 6%,light-dark(rgba(30,64,175,.20),rgba(30,64,175,.30)),transparent 70%),
+radial-gradient(38vw 38vw at 92% 14%,light-dark(rgba(10,143,99,.18),rgba(10,143,99,.25)),transparent 70%),
+radial-gradient(46vw 46vw at 80% 70%,light-dark(rgba(91,79,224,.16),rgba(91,79,224,.25)),transparent 70%),
+radial-gradient(42vw 42vw at 10% 80%,light-dark(rgba(11,70,229,.14),rgba(11,70,229,.22)),transparent 70%);background-attachment:fixed}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--glass);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:10px}
+nav b{flex:none;margin-right:auto;white-space:nowrap;padding-right:12px}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--mute)}
+nav a:hover,nav a:focus-visible{background:var(--glass);color:var(--ink)}
+
+header{padding-block:clamp(32px,6vw,80px)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--mute);max-width:36em;margin:0 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px);padding:clamp(14px,2vw,22px)}
+.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(14px,2.4vw,24px) 10px;border-radius:20px;text-decoration:none;font-weight:700;text-align:center;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.tile img{width:min(120px,60%);aspect-ratio:1;border-radius:26%;box-shadow:0 12px 24px rgba(16,24,40,.18)}
+.tile small{font-weight:500;color:var(--mute);font-size:13px}
+
+section.app{padding-block:clamp(28px,5vw,64px)}
+.app .card{padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3.5vw,44px);border-top:6px solid var(--c)}
+.head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.head img{width:64px;height:64px;border-radius:18px;flex:none}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0}
+.tag{margin:4px 0 0;color:var(--c2);font-weight:700}
+.desc{margin:0 0 16px}
+h3{font-size:16px;margin:20px 0 8px}
+ul.feat{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.feat li{position:relative;padding-left:26px}
+ul.feat li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 4px light-dark(#fff,#16203a)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--c);color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.btn.alt{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn:focus-visible,nav a:focus-visible,.tile:focus-visible,button:focus-visible{outline:3px solid var(--c,#1E40AF);outline-offset:2px}
+.url{font-size:14px;color:var(--mute);margin:10px 0 0;overflow-wrap:anywhere}
+.demo{margin-top:18px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);font-size:15px}
+.demo b{display:block;margin-bottom:4px}
+.demo p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--glass);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.shots figure{flex:0 0 clamp(170px,22vw,220px);margin:0;scroll-snap-align:start}
+.shots img,.shots video{width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.shots video{aspect-ratio:9/16;background:#000}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.nav2 span{font-size:14px;color:var(--mute)}
+.nav2 div{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:20px;cursor:pointer}
+
+.stack{padding-block:clamp(28px,5vw,64px)}
+.stack .card{padding:clamp(18px,3vw,36px)}
+.stack h2{margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid3 div{padding:16px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.grid3 b{display:block;margin-bottom:4px}
+.grid3 p{margin:0;color:var(--mute);font-size:15px}
+footer{padding:24px 0 48px;color:var(--mute);font-size:14px;text-align:center}
+
+@media (max-width:900px){header .wrap,.app .card{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigasi">
+  <div class="wrap">
+    <b>Portofolio Indra</b>
+    <a href="#kasir">Kasir</a>
+    <a href="#stok">Stok Gudang</a>
+    <a href="#absensi">Absensi</a>
+    <a href="#booking">Booking</a>
+    <a href="#teknologi">Teknologi</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Empat aplikasi web untuk usaha kecil, sudah online dan bisa dicoba</h1>
+      <p class="lead">Saya membangun aplikasi kasir, manajemen stok, absensi karyawan, dan booking online. Semuanya berjalan di HP maupun komputer, bisa dipasang seperti aplikasi (PWA), dan punya akun demo berisi data contoh supaya Anda bisa langsung mencoba.</p>
+      <ul class="facts">
+        <li class="card">React + Vite</li>
+        <li class="card">Firebase Auth &amp; Firestore</li>
+        <li class="card">PWA, siap dipasang di HP</li>
+        <li class="card">Multi-usaha &amp; multi-akun</li>
+      </ul>
+    </div>
+    <div class="card tiles" id="tiles"></div>
+  </div>
+</header>
+
+<main id="apps"></main>
+
+<section class="stack" id="teknologi">
+  <div class="wrap">
+    <div class="card">
+      <h2>Cara aplikasi ini dibangun</h2>
+      <div class="grid3">
+        <div><b>Frontend</b><p>React dan Vite sebagai Progressive Web App: cepat, ringan, bisa dipasang di layar utama HP, dan punya tema kaca (glass) atau klasik yang bisa diganti pengguna.</p></div>
+        <div><b>Backend tanpa server</b><p>Firebase Authentication, Cloud Firestore, dan Firebase Hosting. Data tiap usaha terpisah, dengan peran pemilik dan staf.</p></div>
+        <div><b>Keamanan data</b><p>Aturan akses ditulis di Firestore Security Rules dan diuji otomatis di emulator Firebase. Riwayat transaksi dan mutasi stok tidak bisa diubah atau dihapus.</p></div>
+        <div><b>Deploy otomatis</b><p>GitHub Actions membangun dan menerbitkan aplikasi ke Firebase Hosting, sekaligus mengisi ulang data demo.</p></div>
+        <div><b>Model langganan</b><p>Paket 3, 6, dan 12 bulan dengan batas jumlah akun per usaha. Saat masa aktif habis, data tetap bisa dibaca.</p></div>
+        <div><b>Dokumentasi</b><p>Setiap aplikasi dilengkapi video tutorial format HP dan panduan pemasangan.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Data di tangkapan layar dan akun demo adalah data contoh.</footer>
+
+<script>
+{
+const apps=[
+ {id:'kasir',short:'Kasir & laporan penjualan',name:'Kasir',c:'#1E40AF',c2:'light-dark(#1E40AF,#93b4ff)',icon:'img/kasir-icon.svg',
+  tag:'Aplikasi kasir (POS) untuk toko, kafe, dan warung',
+  desc:'Kasir mencatat penjualan dengan cepat, menghitung total dan kembalian, lalu mencetak atau membagikan struk. Pemilik usaha melihat laporan penjualan dari HP kapan saja.',
+  feat:['Transaksi cepat dengan pencarian produk dan scan barcode','Pembayaran tunai (dengan saran uang pas dan kembalian) atau QRIS, plus diskon','Struk siap cetak atau dibagikan','Dashboard laporan harian dan bulanan: omzet, laba kotor, produk terlaris, metode bayar','Kelola produk, kategori, dan stok sederhana','Undang kasir lain dengan peran pemilik dan staf'],
+  url:'https://kasir-pos-69520.web.app',
+  demo:'Di halaman masuk, tekan tombol <b style="display:inline">Coba Akun Demo</b>. Anda langsung masuk ke toko contoh "Kedai Kopi Nusantara".',
+  shots:['Halaman masuk','Layar kasir','Laporan penjualan','Tema klasik'],video:'video/tutorial-kasir'},
+ {id:'stok',short:'Stok masuk, keluar & alarm',name:'Stok Gudang',c:'#0B46E5',c2:'light-dark(#0B46E5,#8fb0ff)',icon:'img/stok-icon.svg',
+  tag:'Manajemen stok barang masuk, keluar, dan peringatan stok',
+  desc:'Mencatat setiap barang masuk dan keluar per batch, lengkap dengan tanggal kedaluwarsa. Aplikasi memberi peringatan saat stok menipis atau batch hampir kedaluwarsa.',
+  feat:['Barang masuk dan keluar dengan scan barcode dari kamera HP','Alarm stok menipis, habis, dan batch akan kedaluwarsa','Pengeluaran otomatis FEFO (yang lebih dulu kedaluwarsa keluar duluan)','Stok opname dengan selisih tercatat','Lokasi rak, pemasok, dan riwayat mutasi yang tidak bisa diubah','Laporan nilai persediaan dan ekspor CSV'],
+  url:'https://stok-gudang-86670.web.app',
+  demo:'Di halaman masuk, tekan tombol <b style="display:inline">Coba akun demo</b>. Anda masuk ke usaha contoh "Toko Sembako Berkah".',
+  shots:['Halaman masuk','Beranda pemilik','Data barang','Tema klasik'],video:'video/tutorial-stok-gudang'},
+ {id:'absensi',short:'QR, GPS & selfie',name:'Absensi QR',c:'#0A8F63',c2:'light-dark(#08754f,#7fe0b9)',icon:'img/absensi-icon.svg',
+  tag:'Absensi karyawan dengan QR berganti, GPS, dan selfie',
+  desc:'Karyawan absen dengan memindai QR yang terus berganti di layar kantor, sambil lokasinya dicek lewat GPS dan wajahnya difoto. Pemilik melihat siapa yang hadir, terlambat, atau belum absen.',
+  feat:['QR berganti otomatis sehingga tidak bisa difoto lalu dipakai dari rumah','Validasi lokasi GPS dengan radius kantor','Selfie saat absen masuk dan pulang','Shift kerja dan status tepat waktu atau terlambat','Rekap kehadiran per karyawan, bisa diunduh sebagai CSV','Layar QR khusus untuk tablet di pintu masuk'],
+  url:'https://absensi-qr-86df5.web.app',
+  demo:'Di halaman masuk ada tombol <b style="display:inline">Coba akun demo</b>: pilih Pemilik, Karyawan, atau Layar QR. Usaha contohnya "Kopi Senja (Demo)".',
+  shots:['Halaman masuk','Dasbor pemilik hari ini','Profil karyawan','Tema klasik'],video:'video/tutorial-absensi'},
+ {id:'booking',short:'Jadwal anti bentrok',name:'Booking Online',c:'#5B4FE0',c2:'light-dark(#4a3fd0,#b3abff)',icon:'img/booking-icon.svg',
+  tag:'Booking online untuk salon, barbershop, dan jasa serupa',
+  desc:'Pelanggan memilih layanan, staf, dan jam yang masih kosong dari link booking usaha. Jadwal tidak pernah bentrok, dan konfirmasi dikirim lewat pesan WhatsApp yang sudah disiapkan.',
+  feat:['Halaman booking publik yang bisa dibagikan di Instagram atau WhatsApp','Slot otomatis sesuai jam buka dan durasi layanan','Sistem anti bentrok: satu staf tidak bisa dipesan dua kali di jam yang sama','Konfirmasi, ubah jadwal, dan batal dengan pesan WhatsApp siap kirim','Daftar layanan, harga, durasi, dan staf','Nama, logo, dan warna usaha bisa diganti sendiri'],
+  url:'https://booking-online-5c77d.web.app',
+  extra:{href:'https://booking-online-5c77d.web.app/b/salon-demo',label:'Coba sebagai pelanggan'},
+  demo:'Untuk masuk sebagai pemilik, tekan <b style="display:inline">Masuk</b> lalu pakai akun demo <code>pemilik@demo.id</code> atau staf <code>staf@demo.id</code>, kata sandi <code>demo1234</code>. Usaha contohnya "Salon Ayu (Demo)".',
+  shots:['Beranda','Halaman booking pelanggan','Jadwal pemilik','Tema klasik'],video:'video/tutorial-booking-online'}
+];
+
+document.getElementById('tiles').innerHTML=apps.map(a=>`<a class="tile" href="#${a.id}"><img src="${a.icon}" alt="Logo ${a.name}">${a.name}<small>${a.short}</small></a>`).join('');
+
+document.getElementById('apps').innerHTML=apps.map(a=>`
+<section class="app" id="${a.id}" style="--c:${a.c};--c2:${a.c2}">
+ <div class="wrap"><div class="card">
+  <div>
+   <div class="head"><img src="${a.icon}" alt="Logo ${a.name}"><div><h2>${a.name}</h2><p class="tag">${a.tag}</p></div></div>
+   <p class="desc">${a.desc}</p>
+   <h3>Fitur utama</h3>
+   <ul class="feat">${a.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+   <div class="btns">
+    <a class="btn" href="${a.url}" target="_blank" rel="noopener">Buka aplikasi</a>
+    ${a.extra?`<a class="btn alt" href="${a.extra.href}" target="_blank" rel="noopener">${a.extra.label}</a>`:''}
+   </div>
+   <p class="url">${a.url.replace('https://','')}</p>
+   <div class="demo"><b>Coba akun demo</b><p>${a.demo}</p></div>
+  </div>
+  <div>
+   <div class="nav2"><span>Tangkapan layar dan video tutorial</span><div>
+    <button type="button" data-s="${a.id}" data-d="-1" aria-label="Sebelumnya">‹</button>
+    <button type="button" data-s="${a.id}" data-d="1" aria-label="Berikutnya">›</button></div></div>
+   <div class="shots" id="s-${a.id}" tabindex="0" aria-label="Tangkapan layar ${a.name}">
+    ${a.shots.map((s,i)=>`<figure><img src="img/${a.id}-${i+1}.webp" alt="${a.name}: ${s}" loading="lazy" width="390" height="844"><figcaption>${s}</figcaption></figure>`).join('')}
+    <figure><video controls preload="none" playsinline poster="${a.video}.jpg"><source src="${a.video}.mp4" type="video/mp4"></video><figcaption>Video tutorial (sekitar 2 menit)</figcaption></figure>
+   </div>
+  </div>
+ </div></div>
+</section>`).join('');
+
+const step=(id,d)=>{const s=document.getElementById('s-'+id);const f=s.querySelector('figure');s.scrollBy({left:d*(f.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)step(b.dataset.s,+b.dataset.d)});
+document.querySelectorAll('.shots').forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(s.id.slice(2),e.key==='ArrowRight'?1:-1)}}));
+}
+</script>
+</body>
+</html>
